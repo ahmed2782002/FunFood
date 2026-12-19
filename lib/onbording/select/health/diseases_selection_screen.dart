@@ -43,6 +43,7 @@ class _DiseasesSelectionScreenState extends State<DiseasesSelectionScreen> {
       DiseaseOption(key: 'Diabetes', label: local.type2_diabetes),
       DiseaseOption(key: 'Stomach Bacteria', label: local.stomach_bacteria), // ✅ تمت الإضافة هنا
       DiseaseOption(key: 'PCOS', label: local.pcos), // ✅ تكيسات المبايض
+      DiseaseOption(key: 'Insulin Resistance', label: local.insulin_resistance), // ✅ مقاومة الإنسولين
     ];
   }
 

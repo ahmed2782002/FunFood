@@ -9,6 +9,43 @@ import '../complete/Complete.dart';
 import 'dart:convert';
 
 class DiseaseDietModel {
+  // البروتوكول الغذائي المقترح لتكيس المبايض (PCOS) — يُستخدم أيضاً لمقاومة الإنسولين
+  static final Map<String, MealItem> _pcosProtocolMeals = {
+    'فطور - كسر الصيام (١٠:٠٠ ص)': MealItem(
+        'بيضتان مسلوقتان أو أومليت بزيت الزيتون + خيار وجرجير + ربع رغيف أسمر\n'
+        'أو طبق فول بزيت الزيتون + قطعة جبنة قريش\n'
+        '💡 بدء كسر الصيام بوجبة غنية بالبروتين والألياف'),
+    'سناك 1 (١:٣٥ م)': MealItem(
+        'ثمرة فاكهة واحدة: تفاحة صغيرة أو كمثرى\n'
+        '⚠️ تجنب الفواكه عالية المؤشر الجلايسيمي (Glycemic Index) مثل التين والعنب'),
+    'غداء (الوجبة الرئيسية)': MealItem(
+        'صدر دجاج مشوي + ٣ ملاعق أرز مصري + طبق سلطة مضاف إليه ملعقة زيت زيتون\n'
+        'أو سمكة مشوية بديلاً للدجاج مع الأرز المذكور\n'
+        'أو طبق عدس في اليوم التالي مع الاستغناء عن الدجاج والسمك\n'
+        '💡 يُعتمد الشواء في التحضير لتقليل نسبة الدهون'),
+    'سناك 2 (٦:٠٠ م)': MealItem(
+        'خضار فقط مثل الخيار والجزر (عدد ٢ حبة)\n'
+        '💡 وجبة منخفضة السعرات وغنية بالألياف'),
+    'عشاء (٧:٠٠ م)': MealItem(
+        'طبق سلطة + جبن قريش مع خيار وطماطم ورشة نعناع جاف\n'
+        'أو ٣ ملاعق فول مدمس بزيت الزيتون مع ربع رغيف\n'
+        '💡 وجبة مسائية خفيفة ومتوازنة'),
+    'المكملات الغذائية (يومياً)': MealItem(
+        '💊 L-Carnitine: قرص واحد مرة يومياً\n'
+        '💊 Limitless Conceive Q: قرص واحد مرة يومياً'),
+  };
+
+  static const String _pcosProtocolRules =
+      '📋 الضوابط العامة للبرنامج الغذائي:\n'
+      '• مدة البروتوكول: ثلاثة (٣) أشهر فقط\n'
+      '• يجب أن يكون النظام الغذائي خالياً من الألبان ومشتقاتها\n'
+      '• يُسمح بالشاي أو القهوة بدون سكر وباقي المشروبات العشبية';
+
+  static const Map<String, String> diseaseNotes = {
+    'PCOS': _pcosProtocolRules,
+    'Insulin Resistance': _pcosProtocolRules,
+  };
+
   static final Map<String, Map<String, MealItem>> diseaseMeals = {
     'Anemia': {
       'فطور': MealItem('بيض + خبز بني + عصير برتقال مدعّم بالحديد'),
@@ -66,25 +103,8 @@ class DiseaseDietModel {
       'سناك 2': MealItem('مكسرات غير مملحة + كوب عصير برتقال طبيعي'),
       'عشاء': MealItem('جبن قريش + خبز بني + خيار أو خس'),
     },
-    'PCOS': {
-      'فطور (١٠ ص - كسر الصيام)': MealItem(
-          'بيضتان مسلوقتان أو أومليت بزيت الزيتون + خيار وجرجير + ربع رغيف أسمر\n'
-          'أو طبق فول بزيت زيتون + قطعة جبنة قريش\n'
-          '⚠️ خالي من الألبان ومشتقاتها\n'
-          '☕ مسموح بالشاي أو القهوة بدون سكر والمشروبات العشبية'),
-      'سناك 1 (١:٣٥ م)': MealItem(
-          'ثمرة فاكهة: تفاحة صغيرة أو كمثرى\n'
-          '⚠️ تجنب الفواكه عالية المؤشر الجلايسيمي مثل التين والعنب'),
-      'غداء': MealItem(
-          'صدر دجاج مشوي (الشواء يقلل نسبة الدهون) + ٣ ملاعق أرز مصري + طبق سلطة مضاف عليه ملعقة زيتون\n'
-          'أو سمكة مشوية بديل الدجاج مع الأرز\n'
-          'أو طبق عدس (في يوم آخر بديل عن الدجاج والسمك)'),
-      'سناك 2 (٦ م)': MealItem('خضار فقط: خيار وجزر (٢ حبة)'),
-      'عشاء (٧ م)': MealItem(
-          'طبق سلطة + جبن قريش مع خيار وطماطم ورشة نعناع جاف\n'
-          'أو ٣ ملاعق فول مدمس بزيت الزيتون مع ربع رغيف\n'
-          '💊 مكملات: L-Carnitine قرص مرة يومياً + Limitless Conceive Q قرص مرة يومياً'),
-    },
+    'PCOS': _pcosProtocolMeals,
+    'Insulin Resistance': _pcosProtocolMeals,
 
   };
 }
@@ -233,6 +253,20 @@ class _DietPageDiseasesState extends State<DietPageDiseases> {
           child: Column(
             children: [
               const SizedBox(height: 10),
+              if (DiseaseDietModel.diseaseNotes[selectedDiseaseKey] != null)
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF002b50),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    DiseaseDietModel.diseaseNotes[selectedDiseaseKey]!,
+                    style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.6),
+                  ),
+                ),
               ...List.generate(mealKeys.length, (index) {
                 final mealTime = mealKeys[index];
                 final MealItem mealItem = meals[mealTime]!;
@@ -242,6 +276,7 @@ class _DietPageDiseasesState extends State<DietPageDiseases> {
                 else if (mealTime.contains("غداء")) emoji = "🍗";
                 else if (mealTime.contains("عشاء")) emoji = "🥗";
                 else if (mealTime.contains("سناك")) emoji = "🍎";
+                else if (mealTime.contains("المكملات")) emoji = "💊";
 
                 return Container(
                   margin: const EdgeInsets.only(bottom: 10),
@@ -322,6 +357,8 @@ class _DietPageDiseasesState extends State<DietPageDiseases> {
         return local.rickets;
       case 'PCOS':
         return local.pcos;
+      case 'Insulin Resistance':
+        return local.insulin_resistance;
       default:
         return key;
     }
